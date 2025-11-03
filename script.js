@@ -152,7 +152,6 @@ $(document).ready(function() {
   });
 });
 
-// === LOADING SPINNER ON FORM SUBMIT ===
 $(document).ready(function() {
   $("#adoptForm").on("submit", function(e) {
     e.preventDefault();
@@ -160,7 +159,6 @@ $(document).ready(function() {
     const $btn = $(this).find("button[type='submit']");
     $btn.addClass("loading").text("Please wait…").prop("disabled", true);
 
-    // имитация отправки формы на сервер (2 секунды)
     setTimeout(() => {
       $btn.removeClass("loading").text("Submit Application").prop("disabled", false);
       $("<div class='notification success'>✅ Form submitted successfully!</div>")
@@ -172,9 +170,7 @@ $(document).ready(function() {
   });
 });
 
-// === UNIVERSAL NOTIFICATION SYSTEM ===
 $(document).ready(function() {
-  // 🔧 Универсальная функция для уведомлений
   window.showNotification = function(message, type = "info", duration = 2500) {
     const $note = $(`<div class="notification ${type}">${message}</div>`);
     $("body").append($note);
@@ -185,21 +181,16 @@ $(document).ready(function() {
     }, duration);
   };
 
-  // 🌙 Пример 2: при смене темы
   $("#themeToggle").on("click", function() {
     const isDark = $("body").hasClass("dark");
     showNotification(isDark ? "🌙 Switched to Night Mode" : "☀️ Back to Day Mode", "info");
   });
 
-  // 🐾 Пример 3: клик по животному
   $(".gallery-item img").on("click", function() {
     showNotification("🐶 Added to favorites!", "success");
   });
 });
 
-
-showNotification("You copied text!", "info");
-showNotification("Something went wrong!", "error", 4000);
 
 
 // === COPY TO CLIPBOARD BUTTON ===
@@ -224,6 +215,5 @@ $(document).ready(function() {
     }, 2000);
   });
 });
-
 
 

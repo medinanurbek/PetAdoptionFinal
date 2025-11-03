@@ -1395,3 +1395,9 @@ body.dark .stat {
 body.dark .counter {
   color: #ffd580; /* тёплый акцент на цифрах */
 }
+
+
+a:focus-visible, button:focus-visible, .cta-btn:focus-visible {
+  outline: 3px solid #ff9a3b;
+  outline-offset: 2px;
+}
