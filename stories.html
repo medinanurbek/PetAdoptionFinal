@@ -15,21 +15,28 @@
   <div id="scrollProgress"></div>
   
 <header id="header">
-  <div class="header-bg"></div>
   <div class="header-content">
     <div class="logo">
       <img src="images/pet-owner.png" class="logo-img" alt="logo">
-      <span> ㅤPet adoption</span>
+      <span>Pet adoption</span>
     </div>
+
+    <!-- Навигация -->
     <nav class="nav-menu">
       <a href="index.html">Home</a>
       <a href="adopt.html">Adopt</a>
       <a href="HowToAdopt.html">How to Adopt</a>
-      <a href="stories.html" class="active">Stories</a>
+      <a href="stories.html">Stories</a>
     </nav>
-    <button id="themeToggle" class="theme-btn">🌙 Night</button>
+
+    <!-- Правая часть: бургер и тема -->
+    <div class="header-right">
+      <button id="menuToggle" class="menu-toggle">☰</button>
+      <button id="themeToggle" class="theme-btn">🌙 Night</button>
+    </div>
   </div>
 </header>
+
 
 <section class="hero">
   <img src="images/pet owner hero.jpg" alt="Happy pets" class="hero-bg">
@@ -216,6 +223,23 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 });
 
+document.addEventListener("DOMContentLoaded", () => {
+  const menuToggle = document.getElementById("menuToggle");
+  const navMenu = document.querySelector(".nav-menu");
+
+  menuToggle.addEventListener("click", () => {
+    navMenu.classList.toggle("active");
+    menuToggle.textContent = navMenu.classList.contains("active") ? "✖" : "☰";
+  });
+
+  // Закрывать меню при клике на ссылку
+  document.querySelectorAll(".nav-menu a").forEach(link => {
+    link.addEventListener("click", () => {
+      navMenu.classList.remove("active");
+      menuToggle.textContent = "☰";
+    });
+  });
+});
 
 </script>
 
